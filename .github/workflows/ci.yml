@@ -1,0 +1,24 @@
+name: Windows tests and package
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-and-build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unit tests
+        run: python -m unittest discover -v
+      - name: Build launcher package (Python required at runtime)
+        run: python build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GameFolderGuard-1.1.0
+          path: dist/GameFolderGuard-1.1.0.zip
+          if-no-files-found: error
